@@ -249,7 +249,13 @@ After 20 failed login or register attempts from one address in 15 minutes, furth
 - **Filters**: the board sends its filters as a query string. The server adds one `AND` condition and one placeholder per filter.
 - **Search debounce**: the board waits 300 ms after the last key press before searching, to avoid a request on every letter.
 
-## Deployment notes
+## Deploy with one click (Render Blueprint)
+
+`render.yaml` in this repository describes the whole deployment: the API and the website. On [render.com](https://render.com), choose **New, Blueprint**, pick this repository and click **Apply**. Render builds both services from GitHub and generates `JWT_SECRET` itself. The website will be at `https://kunalsoni-taskboard.onrender.com`.
+
+No database account is needed: without `DATABASE_URL` the API uses its embedded PostgreSQL and fills it with demo data. A free Render service has no permanent disk, so the data returns to the demo data whenever the service restarts. For permanent data, create a PostgreSQL database (for example on Neon) and set `DATABASE_URL` on the API service. The service names in `render.yaml` must be free on Render; if one is taken, change the name and the two addresses that use it.
+
+## Deployment notes (manual steps)
 
 The three parts can be hosted separately on free tiers.
 
