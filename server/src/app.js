@@ -21,6 +21,15 @@ export function createApp() {
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+  // While index.js is still preparing the database (app.locals.ready is false), every other
+  // API call gets a clear answer instead of hanging or failing. Tests never set the flag.
+  app.use('/api', (req, res, next) => {
+    if (app.locals.ready === false) {
+      return res.status(503).json({ error: 'The server is starting up. Please try again in a minute.' });
+    }
+    next();
+  });
   // Too many failed logins or registrations from one address are blocked for a while.
   app.use(['/api/auth/login', '/api/auth/register'], createAttemptLimit());
   app.use('/api/auth', authRoutes);
